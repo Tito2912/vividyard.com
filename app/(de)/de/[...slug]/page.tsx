@@ -4,6 +4,7 @@ import { ArticleLayout } from '@/components/ArticleLayout';
 import { getAllDocMetas, getAllStaticParams, getDocMetaByRouteSegments, getPostByRouteSegments } from '@/lib/content';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/schema';
 import { buildAlternates, getOpenGraphImage, getOpenGraphType, parseRobots } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export async function generateStaticParams() {
   const all = await getAllStaticParams();
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const canonical = meta.canonical ?? meta.routePath;
 
   return {
-    title: meta.title,
+    title: pageTitle(meta.title),
     description: meta.description,
     alternates: buildAlternates(meta, all),
     robots: parseRobots(meta.robots),

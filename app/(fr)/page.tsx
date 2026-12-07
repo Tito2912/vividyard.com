@@ -4,6 +4,7 @@ import { ArticleLayout } from '@/components/ArticleLayout';
 import { getAllDocMetas, getDocMetaByRouteSegments, getPostByRouteSegments } from '@/lib/content';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/schema';
 import { buildAlternates, getOpenGraphImage, getOpenGraphType, parseRobots } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = await getDocMetaByRouteSegments([]);
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = meta.canonical ?? meta.routePath;
 
   return {
-    title: meta.title,
+    title: pageTitle(meta.title),
     description: meta.description,
     alternates: buildAlternates(meta, all),
     robots: parseRobots(meta.robots),
