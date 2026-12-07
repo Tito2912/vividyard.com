@@ -4,6 +4,7 @@ import { FAQ } from '@/components/FAQ';
 import { CTABox } from '@/components/CTABox';
 import type { Post } from '@/lib/types';
 import { normalizeLang, UI_TRANSLATIONS } from '@/lib/site';
+import { stripBrandSuffix } from '@/lib/title';
 
 export function ArticleLayout({ post }: { post: Post }) {
   const showToc = post.type === 'article' && post.headings.length > 0;
@@ -13,6 +14,8 @@ export function ArticleLayout({ post }: { post: Post }) {
     <article className="article stack">
       <div className={`grid${showToc ? ' with-toc' : ''}`}>
         <div className="stack">
+          {post.type === 'article' ? <h1>{stripBrandSuffix(post.title)}</h1> : null}
+
           {/* Jump links (optional): helps scanning long guides */}
           {post.jumpLinks?.length ? (
             <section className="card" aria-label={t.jumpTo}>
